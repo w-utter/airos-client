@@ -1,0 +1,21 @@
+[package]
+name = "airos-client"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+#rpc
+serde_json = "1.0"
+serde = {version = "1.0", features = ['derive']}
+
+smol = "2.0"
+
+nyquest = { version = "0.3", features = ["blocking", "json"]}
+nyquest-preset = { version = "0.3" }
+
+paste = "1.0"
+
+[features]
+async = ["nyquest/async", "nyquest-preset/async"]
+blocking = ["nyquest/blocking", "nyquest-preset/blocking"]
